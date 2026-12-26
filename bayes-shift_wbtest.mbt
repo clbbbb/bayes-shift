@@ -6,7 +6,7 @@ fn reference_gaussian_posterior(
   config : Config,
 ) -> Array[Double] {
   let mut log_posterior : Array[Double] = [0.0]
-  let mut counts : Array[Int] = [0]
+  let mut counts : Array[Int32] = [0]
   let mut sums : Array[Double] = [0.0]
   for observation in observations {
     let old_size = log_posterior.length()
@@ -50,9 +50,9 @@ fn reference_gaussian_posterior(
 
 ///|
 fn reference_poisson_predictive(
-  total : Int,
-  observations : Int,
-  value : Int,
+  total : Int32,
+  observations : Int32,
+  value : Int32,
   value_log_factorial : Double,
   model : PoissonModel,
 ) -> Double {
@@ -69,12 +69,12 @@ fn reference_poisson_predictive(
 ///|
 /// Direct Gamma-Poisson BOCPD recurrence used only as a correctness oracle.
 fn reference_poisson_posterior(
-  values : Array[Int],
+  values : Array[Int32],
   config : PoissonConfig,
 ) -> Array[Double] {
   let mut log_posterior : Array[Double] = [0.0]
-  let mut totals : Array[Int] = [0]
-  let mut observations : Array[Int] = [0]
+  let mut totals : Array[Int32] = [0]
+  let mut observations : Array[Int32] = [0]
   for value in values {
     let old_size = log_posterior.length()
     let next_log = Array::make(old_size + 1, negative_infinity)
@@ -175,6 +175,35 @@ test "first Gaussian update preserves the configured hazard posterior" {
     update.change_probability > 0.169999999999 &&
     update.change_probability < 0.170000000001,
   )
+}
+
+///|
+test "truncation discards tail mass but full capacity matches the oracle" {
+  let model = GaussianModel::new(0.5, 2.0, 0.75).unwrap()
+  let values = [0.0, 0.1, -0.1, 0.2, 0.1, 0.0, 0.1, 0.0]
+  let exact = reference_gaussian_posterior(
+    values,
+    Config::new(0.13, 16, model).unwrap(),
+  )
+  for limit in [2, 4, 16] {
+    let detector = Detector::new(Config::new(0.13, limit, model).unwrap())
+    ignore(detector.replay(values).unwrap())
+    let actual = detector.run_length_posterior()
+    let mut error = 0.0
+    let mut tail = 0.0
+    for i, p in exact {
+      if i >= actual.length() {
+        tail += p
+      } else {
+        error += (p - actual[i]).abs()
+      }
+    }
+    if limit == 16 {
+      assert_true(error + tail < 0.000000001)
+    } else {
+      assert_true(tail > 0.0 && error + 0.000000001 >= tail)
+    }
+  }
 }
 
 ///|
