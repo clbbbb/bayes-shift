@@ -25,12 +25,12 @@ pub fn NumericSeries::values(self : NumericSeries) -> Array[Double] {
 }
 
 ///|
-pub fn NumericSeries::length(self : NumericSeries) -> Int {
+pub fn NumericSeries::length(self : NumericSeries) -> Int32 {
   self.values.length()
 }
 
 ///|
-pub fn NumericSeries::at(self : NumericSeries, index : Int) -> Double? {
+pub fn NumericSeries::at(self : NumericSeries, index : Int32) -> Double? {
   self.values.get(index)
 }
 
@@ -105,7 +105,7 @@ pub fn NumericSeries::standardized(
 ///|
 pub fn NumericSeries::moving_means(
   self : NumericSeries,
-  width : Int,
+  width : Int32,
 ) -> Result[Array[Double], DetectError] {
   if width <= 0 || width > self.values.length() {
     return Err(InvalidRunLengthLimit)
@@ -127,7 +127,7 @@ pub fn NumericSeries::moving_means(
 ///|
 pub fn NumericSeries::moving_ranges(
   self : NumericSeries,
-  width : Int,
+  width : Int32,
 ) -> Result[Array[Double], DetectError] {
   if width <= 0 || width > self.values.length() {
     return Err(InvalidRunLengthLimit)
@@ -153,8 +153,8 @@ pub fn NumericSeries::moving_ranges(
 ///|
 pub fn NumericSeries::subseries(
   self : NumericSeries,
-  start : Int,
-  finish : Int,
+  start : Int32,
+  finish : Int32,
 ) -> Result[NumericSeries, DetectError] {
   if start < 0 || finish <= start || finish > self.values.length() {
     return Err(InvalidRunLengthLimit)
@@ -169,7 +169,7 @@ pub fn NumericSeries::subseries(
 ///|
 pub fn NumericSeries::split(
   self : NumericSeries,
-  width : Int,
+  width : Int32,
 ) -> Result[Array[NumericSeries], DetectError] {
   if width <= 0 {
     return Err(InvalidRunLengthLimit)
@@ -192,7 +192,7 @@ pub fn NumericSeries::split(
 }
 
 ///|
-pub fn NumericSeries::rank_indices(self : NumericSeries) -> Array[Int] {
+pub fn NumericSeries::rank_indices(self : NumericSeries) -> Array[Int32] {
   let indices = []
   for index in 0..<self.values.length() {
     indices.push(index)
@@ -224,13 +224,13 @@ pub fn concatenate_series(
 
 ///|
 pub struct TimedValue {
-  time : Int
+  time : Int32
   value : Double
 }
 
 ///|
 pub fn TimedValue::new(
-  time : Int,
+  time : Int32,
   value : Double,
 ) -> Result[TimedValue, DetectError] {
   if time < 0 {
@@ -279,7 +279,7 @@ pub fn TimedSeries::values(self : TimedSeries) -> Array[Double] {
 }
 
 ///|
-pub fn TimedSeries::intervals(self : TimedSeries) -> Array[Int] {
+pub fn TimedSeries::intervals(self : TimedSeries) -> Array[Int32] {
   let result = []
   for index in 1..<self.points.length() {
     result.push(self.points[index].time - self.points[index - 1].time)

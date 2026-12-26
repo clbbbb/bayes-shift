@@ -1,16 +1,16 @@
 ///|
 /// Fixed-capacity numeric window with O(1) mean updates and explicit quality state.
 pub struct Window {
-  capacity : Int
+  capacity : Int32
   mut storage : Array[Double]
-  mut start : Int
-  mut length : Int
+  mut start : Int32
+  mut length : Int32
   mut sum : Double
   mut sum_squares : Double
 }
 
 ///|
-pub fn Window::new(capacity : Int) -> Result[Window, DetectError] {
+pub fn Window::new(capacity : Int32) -> Result[Window, DetectError] {
   if capacity < 1 {
     return Err(InvalidRunLengthLimit)
   }
@@ -18,7 +18,7 @@ pub fn Window::new(capacity : Int) -> Result[Window, DetectError] {
 }
 
 ///|
-pub fn Window::length(self : Window) -> Int {
+pub fn Window::length(self : Window) -> Int32 {
   self.length
 }
 
@@ -119,8 +119,8 @@ pub fn Window::clear(self : Window) -> Unit {
 ///|
 /// Online quality facts for a numeric sequence.
 pub struct Quality {
-  values : Int
-  non_finite : Int
+  values : Int32
+  non_finite : Int32
   minimum : Double?
   maximum : Double?
   monotonic_increasing : Bool

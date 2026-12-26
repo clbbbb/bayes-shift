@@ -37,14 +37,14 @@ pub struct Config {
   hazard : Double
   hazard_log : Double
   survival_log : Double
-  max_run_length : Int
+  max_run_length : Int32
   model : GaussianModel
 }
 
 ///|
 pub fn Config::new(
   hazard : Double,
-  max_run_length : Int,
+  max_run_length : Int32,
   model : GaussianModel,
 ) -> Result[Config, DetectError] {
   if !finite(hazard) || hazard <= 0.0 || hazard >= 1.0 {
@@ -64,24 +64,24 @@ pub fn Config::new(
 
 ///|
 pub struct Update {
-  step : Int
+  step : Int32
   observation : Double
   change_probability : Double
-  most_likely_run_length : Int
+  most_likely_run_length : Int32
   posterior_mean : Double
-  retained_run_lengths : Int
+  retained_run_lengths : Int32
 }
 
 ///|
 pub struct Snapshot {
-  step : Int
+  step : Int32
   log_posterior : Array[Double]
-  counts : Array[Int]
+  counts : Array[Int32]
   sums : Array[Double]
 }
 
 ///|
-pub fn Update::step(self : Update) -> Int {
+pub fn Update::step(self : Update) -> Int32 {
   self.step
 }
 
@@ -91,6 +91,6 @@ pub fn Update::change_probability(self : Update) -> Double {
 }
 
 ///|
-pub fn Update::most_likely_run_length(self : Update) -> Int {
+pub fn Update::most_likely_run_length(self : Update) -> Int32 {
   self.most_likely_run_length
 }

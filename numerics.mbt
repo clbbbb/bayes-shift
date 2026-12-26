@@ -78,7 +78,7 @@ pub fn log_gamma(value : Double) -> Result[Double, DetectError] {
 }
 
 ///|
-pub fn log_factorial(value : Int) -> Result[Double, DetectError] {
+pub fn log_factorial(value : Int32) -> Result[Double, DetectError] {
   if value < 0 {
     return Err(InvalidRunLengthLimit)
   }

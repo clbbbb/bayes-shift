@@ -1,11 +1,11 @@
 ///|
 /// A labeled boundary position for deterministic detector evaluation.
 pub struct Boundary {
-  step : Int
+  step : Int32
 }
 
 ///|
-pub fn Boundary::new(step : Int) -> Result[Boundary, DetectError] {
+pub fn Boundary::new(step : Int32) -> Result[Boundary, DetectError] {
   if step <= 0 {
     return Err(InvalidRunLengthLimit)
   }
@@ -15,9 +15,9 @@ pub fn Boundary::new(step : Int) -> Result[Boundary, DetectError] {
 ///|
 /// Confusion-matrix counts for boundary matching within a tolerance window.
 pub struct Score {
-  true_positives : Int
-  false_positives : Int
-  false_negatives : Int
+  true_positives : Int32
+  false_positives : Int32
+  false_negatives : Int32
   mean_delay : Double
 }
 
@@ -75,7 +75,7 @@ pub fn predicted_boundaries(
 pub fn score_boundaries(
   truth : Array[Boundary],
   predicted : Array[Boundary],
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[Score, DetectError] {
   if tolerance < 0 {
     return Err(InvalidRunLengthLimit)

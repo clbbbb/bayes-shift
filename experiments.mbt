@@ -49,12 +49,12 @@ pub fn NumericExperiment::f1(self : NumericExperiment) -> Double {
 }
 
 ///|
-pub fn NumericExperiment::true_positives(self : NumericExperiment) -> Int {
+pub fn NumericExperiment::true_positives(self : NumericExperiment) -> Int32 {
   self.score.true_positives
 }
 
 ///|
-pub fn NumericExperiment::false_positives(self : NumericExperiment) -> Int {
+pub fn NumericExperiment::false_positives(self : NumericExperiment) -> Int32 {
   self.score.false_positives
 }
 
@@ -64,9 +64,9 @@ pub fn evaluate_numeric(
   scenario : NumericScenario,
   model : GaussianModel,
   hazard : Double,
-  max_run_length : Int,
+  max_run_length : Int32,
   threshold : Double,
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[NumericExperiment, DetectError] {
   let config = match Config::new(hazard, max_run_length, model) {
     Ok(value) => value
@@ -99,9 +99,9 @@ pub fn sweep_thresholds(
   scenario : NumericScenario,
   model : GaussianModel,
   hazard : Double,
-  max_run_length : Int,
+  max_run_length : Int32,
   thresholds : Array[Double],
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[Array[NumericExperiment], DetectError] {
   if thresholds.length() == 0 {
     return Err(InvalidRunLengthLimit)
@@ -134,7 +134,7 @@ pub fn sweep_thresholds(
 /// Count stream fixture for the Poisson-Gamma model.
 pub struct CountScenario {
   name : String
-  values : Array[Int]
+  values : Array[Int32]
   boundaries : Array[Boundary]
 }
 
@@ -161,9 +161,9 @@ pub fn evaluate_count(
   scenario : CountScenario,
   model : PoissonModel,
   hazard : Double,
-  max_run_length : Int,
+  max_run_length : Int32,
   threshold : Double,
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[CountExperiment, DetectError] {
   let config = match PoissonConfig::new(hazard, max_run_length, model) {
     Ok(value) => value

@@ -2,16 +2,16 @@
 /// A threshold policy turns posterior summaries into application-level events.
 pub struct EventPolicy {
   probability_threshold : Double
-  minimum_run_length : Int
-  cooldown : Int
+  minimum_run_length : Int32
+  cooldown : Int32
 }
 
 ///|
 /// Build a policy without embedding alert transport or side effects in the library.
 pub fn EventPolicy::new(
   probability_threshold : Double,
-  minimum_run_length : Int,
-  cooldown : Int,
+  minimum_run_length : Int32,
+  cooldown : Int32,
 ) -> Result[EventPolicy, DetectError] {
   if !finite(probability_threshold) ||
     probability_threshold <= 0.0 ||
@@ -27,14 +27,14 @@ pub fn EventPolicy::new(
 ///|
 /// An event contains the evidence needed by a caller to make an alert decision.
 pub struct ChangeEvent {
-  step : Int
+  step : Int32
   observation : Double
   probability : Double
-  prior_run_length : Int
+  prior_run_length : Int32
 }
 
 ///|
-pub fn ChangeEvent::step(self : ChangeEvent) -> Int {
+pub fn ChangeEvent::step(self : ChangeEvent) -> Int32 {
   self.step
 }
 
@@ -47,7 +47,7 @@ pub fn ChangeEvent::probability(self : ChangeEvent) -> Double {
 /// Stateful debounce helper. It never mutates the detector itself.
 pub struct EventGate {
   policy : EventPolicy
-  mut last_emitted_step : Int
+  mut last_emitted_step : Int32
 }
 
 ///|

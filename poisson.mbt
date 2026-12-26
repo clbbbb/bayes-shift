@@ -25,14 +25,14 @@ pub struct PoissonConfig {
   hazard : Double
   hazard_log : Double
   survival_log : Double
-  max_run_length : Int
+  max_run_length : Int32
   model : PoissonModel
 }
 
 ///|
 pub fn PoissonConfig::new(
   hazard : Double,
-  max_run_length : Int,
+  max_run_length : Int32,
   model : PoissonModel,
 ) -> Result[PoissonConfig, DetectError] {
   if !finite(hazard) || hazard <= 0.0 || hazard >= 1.0 {
@@ -53,15 +53,15 @@ pub fn PoissonConfig::new(
 ///|
 /// Posterior result for one count observation.
 pub struct CountUpdate {
-  step : Int
-  count : Int
+  step : Int32
+  count : Int32
   change_probability : Double
-  most_likely_run_length : Int
+  most_likely_run_length : Int32
   posterior_rate : Double
 }
 
 ///|
-pub fn CountUpdate::step(self : CountUpdate) -> Int {
+pub fn CountUpdate::step(self : CountUpdate) -> Int32 {
   self.step
 }
 
@@ -71,7 +71,7 @@ pub fn CountUpdate::change_probability(self : CountUpdate) -> Double {
 }
 
 ///|
-pub fn CountUpdate::most_likely_run_length(self : CountUpdate) -> Int {
+pub fn CountUpdate::most_likely_run_length(self : CountUpdate) -> Int32 {
   self.most_likely_run_length
 }
 
@@ -84,10 +84,10 @@ pub fn CountUpdate::posterior_rate(self : CountUpdate) -> Double {
 /// Separate detector avoids making numeric and count-model callers pay for an enum dispatch.
 pub struct PoissonDetector {
   config : PoissonConfig
-  mut step : Int
+  mut step : Int32
   mut log_posterior : Array[Double]
-  mut totals : Array[Int]
-  mut observations : Array[Int]
+  mut totals : Array[Int32]
+  mut observations : Array[Int32]
 }
 
 ///|
@@ -96,7 +96,7 @@ pub fn PoissonDetector::new(config : PoissonConfig) -> PoissonDetector {
 }
 
 ///|
-pub fn PoissonDetector::steps(self : PoissonDetector) -> Int {
+pub fn PoissonDetector::steps(self : PoissonDetector) -> Int32 {
   self.step
 }
 
@@ -111,9 +111,9 @@ pub fn PoissonDetector::run_length_posterior(
 /// Gamma-Poisson posterior predictive probability in log form.
 fn PoissonDetector::predictive(
   self : PoissonDetector,
-  total : Int,
-  observations : Int,
-  value : Int,
+  total : Int32,
+  observations : Int32,
+  value : Int32,
   value_log_factorial : Double,
 ) -> Double {
   let model = self.config.model
@@ -139,7 +139,7 @@ fn PoissonDetector::predictive(
 /// Update with a non-negative count. The change branch always predicts from the prior.
 pub fn PoissonDetector::update(
   self : PoissonDetector,
-  value : Int,
+  value : Int32,
 ) -> Result[CountUpdate, DetectError] {
   if value < 0 {
     return Err(InvalidRunLengthLimit)
@@ -200,7 +200,7 @@ pub fn PoissonDetector::update(
 ///|
 pub fn PoissonDetector::replay(
   self : PoissonDetector,
-  values : Array[Int],
+  values : Array[Int32],
 ) -> Result[Array[CountUpdate], DetectError] {
   let result : Array[CountUpdate] = []
   for value in values {

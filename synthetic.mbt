@@ -1,11 +1,11 @@
 ///|
 /// A small deterministic PRNG used only for reproducible fixtures and examples.
 pub struct ParkMiller {
-  mut state : Int
+  mut state : Int32
 }
 
 ///|
-pub fn ParkMiller::new(seed : Int) -> Result[ParkMiller, DetectError] {
+pub fn ParkMiller::new(seed : Int32) -> Result[ParkMiller, DetectError] {
   if seed <= 0 || seed >= 2147483647 {
     return Err(InvalidRunLengthLimit)
   }
@@ -21,10 +21,10 @@ pub fn ParkMiller::next_unit(self : ParkMiller) -> Double {
 ///|
 /// Generate a piecewise-constant series with deterministic uniform jitter.
 pub fn piecewise_constant(
-  lengths : Array[Int],
+  lengths : Array[Int32],
   means : Array[Double],
   half_width : Double,
-  seed : Int,
+  seed : Int32,
 ) -> Result[Array[Double], DetectError] {
   if lengths.length() == 0 ||
     lengths.length() != means.length() ||

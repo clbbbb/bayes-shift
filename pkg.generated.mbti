@@ -2,7 +2,7 @@
 package "clbbbb/bayes-shift"
 
 // Values
-pub fn add_normal_noise(NumericSeries, Double, Int) -> Result[NumericSeries, DetectError]
+pub fn add_normal_noise(NumericSeries, Double, Int32) -> Result[NumericSeries, DetectError]
 
 pub fn add_series(NumericSeries, NumericSeries) -> Result[NumericSeries, DetectError]
 
@@ -10,7 +10,7 @@ pub fn area_under_roc(Array[CurvePoint]) -> Result[Double, DetectError]
 
 pub fn audit_difference(Array[Double]) -> Result[SeriesAudit, DetectError]
 
-pub fn audit_run_length_capacity(Array[Update], Int) -> Result[RunLengthAudit, DetectError]
+pub fn audit_run_length_capacity(Array[Update], Int32) -> Result[RunLengthAudit, DetectError]
 
 pub fn audit_series(Array[Double]) -> SeriesAudit
 
@@ -18,17 +18,17 @@ pub fn baseline_experiment_csv_header() -> String
 
 pub fn best_f1_point(Array[ThresholdPoint]) -> Result[ThresholdPoint, DetectError]
 
-pub fn boundary_delays(Array[Boundary], Array[Boundary], Int) -> Result[Array[BoundaryDelay], DetectError]
+pub fn boundary_delays(Array[Boundary], Array[Boundary], Int32) -> Result[Array[BoundaryDelay], DetectError]
 
 pub fn clip_series(NumericSeries, Double, Double) -> Result[NumericSeries, DetectError]
 
-pub fn compare_default_detectors(NumericScenario, GaussianModel, Int) -> Result[Array[ComparisonRow], DetectError]
+pub fn compare_default_detectors(NumericScenario, GaussianModel, Int32) -> Result[Array[ComparisonRow], DetectError]
 
 pub fn concatenate_series(Array[NumericSeries]) -> Result[NumericSeries, DetectError]
 
 pub fn conservative_experiment_plan() -> ExperimentPlan
 
-pub fn contamination_mask(Int, Double, Int) -> Result[Array[Bool], DetectError]
+pub fn contamination_mask(Int32, Double, Int32) -> Result[Array[Bool], DetectError]
 
 pub fn count_update_csv_header() -> String
 
@@ -44,15 +44,15 @@ pub fn detrend_linear(Array[Double]) -> Result[Array[Double], DetectError]
 
 pub fn diagnose_trace(Array[Update]) -> Result[TraceDiagnostics, DetectError]
 
-pub fn evaluate_count(CountScenario, PoissonModel, Double, Int, Double, Int) -> Result[CountExperiment, DetectError]
+pub fn evaluate_count(CountScenario, PoissonModel, Double, Int32, Double, Int32) -> Result[CountExperiment, DetectError]
 
-pub fn evaluate_cusum(NumericScenario, CusumConfig, Int) -> Result[BaselineExperiment, DetectError]
+pub fn evaluate_cusum(NumericScenario, CusumConfig, Int32) -> Result[BaselineExperiment, DetectError]
 
-pub fn evaluate_ewma(NumericScenario, EwmaConfig, Int) -> Result[BaselineExperiment, DetectError]
+pub fn evaluate_ewma(NumericScenario, EwmaConfig, Int32) -> Result[BaselineExperiment, DetectError]
 
-pub fn evaluate_hazards(NumericScenario, GaussianModel, Array[Double], Int, Array[Double], Int) -> Result[Array[HazardPoint], DetectError]
+pub fn evaluate_hazards(NumericScenario, GaussianModel, Array[Double], Int32, Array[Double], Int32) -> Result[Array[HazardPoint], DetectError]
 
-pub fn evaluate_numeric(NumericScenario, GaussianModel, Double, Int, Double, Int) -> Result[NumericExperiment, DetectError]
+pub fn evaluate_numeric(NumericScenario, GaussianModel, Double, Int32, Double, Int32) -> Result[NumericExperiment, DetectError]
 
 pub fn ewma_boundaries(Array[EwmaUpdate]) -> Array[Boundary]
 
@@ -76,29 +76,29 @@ pub fn format_diagnostics(TraceDiagnostics) -> String
 
 pub fn format_plan_result(PlanResult) -> String
 
-pub fn format_probability_histogram(ProbabilityHistogram, Int) -> Result[String, DetectError]
+pub fn format_probability_histogram(ProbabilityHistogram, Int32) -> Result[String, DetectError]
 
 pub fn format_score(Score) -> String
 
 pub fn format_update(Update) -> String
 
-pub fn gaussian_segments(Array[SegmentSpec], Double, Int) -> Result[NumericSeries, DetectError]
+pub fn gaussian_segments(Array[SegmentSpec], Double, Int32) -> Result[NumericSeries, DetectError]
 
 pub fn huber_loss(Double, Double) -> Result[Double, DetectError]
 
 pub fn huber_weight(Double, Double) -> Result[Double, DetectError]
 
-pub fn inject_spikes(NumericSeries, Array[Int], Double) -> Result[NumericSeries, DetectError]
+pub fn inject_spikes(NumericSeries, Array[Int32], Double) -> Result[NumericSeries, DetectError]
 
 pub fn inspect_values(Array[Double]) -> Quality
 
 pub fn interquartile_range(Array[Double]) -> Result[Double, DetectError]
 
-pub fn linear_ramp(Int, Double, Double) -> Result[NumericSeries, DetectError]
+pub fn linear_ramp(Int32, Double, Double) -> Result[NumericSeries, DetectError]
 
 pub fn log1mexp(Double) -> Result[Double, DetectError]
 
-pub fn log_factorial(Int) -> Result[Double, DetectError]
+pub fn log_factorial(Int32) -> Result[Double, DetectError]
 
 pub fn log_gamma(Double) -> Result[Double, DetectError]
 
@@ -106,7 +106,7 @@ pub fn log_sum_exp(Array[Double]) -> Result[Double, DetectError]
 
 pub fn mean(Array[Double]) -> Result[Double, DetectError]
 
-pub fn mean_absolute_delay(Array[BoundaryDelay]) -> Int?
+pub fn mean_absolute_delay(Array[BoundaryDelay]) -> Int32?
 
 pub fn mean_change_probability(Array[Update]) -> Result[Double, DetectError]
 
@@ -114,33 +114,33 @@ pub fn median(Array[Double]) -> Result[Double, DetectError]
 
 pub fn median_absolute_deviation(Array[Double]) -> Result[Double, DetectError]
 
-pub fn normal_noise(Int, Double, Double, Int) -> Result[Array[Double], DetectError]
+pub fn normal_noise(Int32, Double, Double, Int32) -> Result[Array[Double], DetectError]
 
-pub fn piecewise_constant(Array[Int], Array[Double], Double, Int) -> Result[Array[Double], DetectError]
+pub fn piecewise_constant(Array[Int32], Array[Double], Double, Int32) -> Result[Array[Double], DetectError]
 
-pub fn plan_grid(Array[Double], Array[Int], Array[Double], Int, Int) -> Result[Array[ExperimentPlan], DetectError]
+pub fn plan_grid(Array[Double], Array[Int32], Array[Double], Int32, Int32) -> Result[Array[ExperimentPlan], DetectError]
 
 pub fn plan_result_csv_header() -> String
 
 pub fn point_at_precision(Array[ThresholdPoint], Double) -> Result[ThresholdPoint, DetectError]
 
-pub fn poisson_sample(Double, ParkMiller) -> Result[Int, DetectError]
+pub fn poisson_sample(Double, ParkMiller) -> Result[Int32, DetectError]
 
-pub fn poisson_segments(Array[Int], Array[Double], Int) -> Result[Array[Int], DetectError]
+pub fn poisson_segments(Array[Int32], Array[Double], Int32) -> Result[Array[Int32], DetectError]
 
-pub fn posterior_chart(Array[Double], Int) -> Result[String, DetectError]
+pub fn posterior_chart(Array[Double], Int32) -> Result[String, DetectError]
 
 pub fn posterior_entropy(Array[Double]) -> Result[Double, DetectError]
 
-pub fn posterior_quantile(Array[Double], Double) -> Result[Int, DetectError]
+pub fn posterior_quantile(Array[Double], Double) -> Result[Int32, DetectError]
 
 pub fn precision_recall_curve(Array[ThresholdPoint]) -> Array[CurvePoint]
 
 pub fn predicted_boundaries(Array[Update], Double) -> Result[Array[Boundary], DetectError]
 
-pub fn probability_bar(Double, Int) -> Result[String, DetectError]
+pub fn probability_bar(Double, Int32) -> Result[String, DetectError]
 
-pub fn probability_histogram(Array[Update], Int) -> Result[ProbabilityHistogram, DetectError]
+pub fn probability_histogram(Array[Update], Int32) -> Result[ProbabilityHistogram, DetectError]
 
 pub fn quantile(Array[Double], Double) -> Result[Double, DetectError]
 
@@ -154,21 +154,21 @@ pub fn robust_scale(Array[Double]) -> Result[Double, DetectError]
 
 pub fn robust_z_scores(Array[Double]) -> Result[Array[Double], DetectError]
 
-pub fn roc_curve(Array[ThresholdPoint], Int) -> Result[Array[CurvePoint], DetectError]
+pub fn roc_curve(Array[ThresholdPoint], Int32) -> Result[Array[CurvePoint], DetectError]
 
-pub fn rolling_median(Array[Double], Int) -> Result[Array[Double], DetectError]
+pub fn rolling_median(Array[Double], Int32) -> Result[Array[Double], DetectError]
 
 pub fn sample_variance(Array[Double]) -> Result[Double, DetectError]
 
-pub fn score_boundaries(Array[Boundary], Array[Boundary], Int) -> Result[Score, DetectError]
+pub fn score_boundaries(Array[Boundary], Array[Boundary], Int32) -> Result[Score, DetectError]
 
 pub fn segment_boundaries(Array[SegmentSpec]) -> Array[Boundary]
 
-pub fn segment_boundaries_from_updates(Array[Update], Double, Int) -> Result[Array[Boundary], DetectError]
+pub fn segment_boundaries_from_updates(Array[Update], Double, Int32) -> Result[Array[Boundary], DetectError]
 
 pub fn sensitive_experiment_plan() -> ExperimentPlan
 
-pub fn sinusoid(Int, Double, Double, Double) -> Result[NumericSeries, DetectError]
+pub fn sinusoid(Int32, Double, Double, Double) -> Result[NumericSeries, DetectError]
 
 pub fn sorted_values(Array[Double]) -> Result[Array[Double], DetectError]
 
@@ -176,23 +176,23 @@ pub fn stats_of(Array[Double]) -> Result[OnlineStats, DetectError]
 
 pub fn summarize(Array[Update], Double) -> Result[TraceSummary, DetectError]
 
-pub fn sweep_cusum(NumericScenario, Double, Array[Double], Array[Double], Int) -> Result[Array[BaselineExperiment], DetectError]
+pub fn sweep_cusum(NumericScenario, Double, Array[Double], Array[Double], Int32) -> Result[Array[BaselineExperiment], DetectError]
 
-pub fn sweep_ewma(NumericScenario, Array[Double], Array[Double], Int, Int) -> Result[Array[BaselineExperiment], DetectError]
+pub fn sweep_ewma(NumericScenario, Array[Double], Array[Double], Int32, Int32) -> Result[Array[BaselineExperiment], DetectError]
 
-pub fn sweep_thresholds(NumericScenario, GaussianModel, Double, Int, Array[Double], Int) -> Result[Array[NumericExperiment], DetectError]
+pub fn sweep_thresholds(NumericScenario, GaussianModel, Double, Int32, Array[Double], Int32) -> Result[Array[NumericExperiment], DetectError]
 
 pub fn theil_sen_slope(Array[Double]) -> Result[Double, DetectError]
 
-pub fn threshold_grid(Double, Double, Int) -> Result[Array[Double], DetectError]
+pub fn threshold_grid(Double, Double, Int32) -> Result[Array[Double], DetectError]
 
-pub fn threshold_points(Array[Update], Array[Boundary], Array[Double], Int) -> Result[Array[ThresholdPoint], DetectError]
+pub fn threshold_points(Array[Update], Array[Boundary], Array[Double], Int32) -> Result[Array[ThresholdPoint], DetectError]
 
 pub fn trapezoid_area(Array[Double], Array[Double]) -> Result[Double, DetectError]
 
 pub fn trimmed_mean(Array[Double], Double) -> Result[Double, DetectError]
 
-pub fn uniform_noise(Int, Double, Double, Int) -> Result[Array[Double], DetectError]
+pub fn uniform_noise(Int32, Double, Double, Int32) -> Result[Array[Double], DetectError]
 
 pub fn update_csv_header() -> String
 
@@ -214,36 +214,36 @@ pub struct BaselineExperiment {
   scenario : String
   threshold : Double
   score : Score
-  alerts : Int
+  alerts : Int32
 }
 pub fn BaselineExperiment::f1(Self) -> Double
 pub fn BaselineExperiment::precision(Self) -> Double
 pub fn BaselineExperiment::recall(Self) -> Double
 
 pub struct Boundary {
-  step : Int
+  step : Int32
 }
-pub fn Boundary::new(Int) -> Result[Self, DetectError]
+pub fn Boundary::new(Int32) -> Result[Self, DetectError]
 
 pub struct BoundaryDelay {
-  truth_step : Int
-  predicted_step : Int?
-  delay : Int?
+  truth_step : Int32
+  predicted_step : Int32?
+  delay : Int32?
 }
 
 pub struct ChangeEvent {
-  step : Int
+  step : Int32
   observation : Double
   probability : Double
-  prior_run_length : Int
+  prior_run_length : Int32
 }
 pub fn ChangeEvent::probability(Self) -> Double
-pub fn ChangeEvent::step(Self) -> Int
+pub fn ChangeEvent::step(Self) -> Int32
 
 pub struct ComparisonRow {
   detector : DetectorKind
   score : Score
-  alert_count : Int
+  alert_count : Int32
 }
 pub fn ComparisonRow::f1(Self) -> Double
 
@@ -251,10 +251,10 @@ pub struct Config {
   hazard : Double
   hazard_log : Double
   survival_log : Double
-  max_run_length : Int
+  max_run_length : Int32
   model : GaussianModel
 }
-pub fn Config::new(Double, Int, GaussianModel) -> Result[Self, DetectError]
+pub fn Config::new(Double, Int32, GaussianModel) -> Result[Self, DetectError]
 
 pub struct CountExperiment {
   scenario : String
@@ -265,22 +265,22 @@ pub struct CountExperiment {
 
 pub struct CountScenario {
   name : String
-  values : Array[Int]
+  values : Array[Int32]
   boundaries : Array[Boundary]
 }
 pub fn CountScenario::rate_shift() -> Self
 
 pub struct CountUpdate {
-  step : Int
-  count : Int
+  step : Int32
+  count : Int32
   change_probability : Double
-  most_likely_run_length : Int
+  most_likely_run_length : Int32
   posterior_rate : Double
 }
 pub fn CountUpdate::change_probability(Self) -> Double
-pub fn CountUpdate::most_likely_run_length(Self) -> Int
+pub fn CountUpdate::most_likely_run_length(Self) -> Int32
 pub fn CountUpdate::posterior_rate(Self) -> Double
-pub fn CountUpdate::step(Self) -> Int
+pub fn CountUpdate::step(Self) -> Int32
 
 pub struct CurvePoint {
   threshold : Double
@@ -300,13 +300,13 @@ pub struct CusumDetector {
   config : CusumConfig
   mut positive : Double
   mut negative : Double
-  mut step : Int
+  mut step : Int32
 }
 pub fn CusumDetector::new(CusumConfig) -> Self
 pub fn CusumDetector::update(Self, Double) -> Result[CusumUpdate, DetectError]
 
 pub struct CusumUpdate {
-  step : Int
+  step : Int32
   positive : Double
   negative : Double
   drift : Bool
@@ -321,18 +321,18 @@ pub enum DetectError {
 }
 
 pub struct DetectedSegment {
-  start_step : Int
-  end_step : Int
-  size : Int
+  start_step : Int32
+  end_step : Int32
+  size : Int32
   mean_observation : Double
   mean_change_probability : Double
 }
 
 pub struct Detector {
   config : Config
-  mut step : Int
+  mut step : Int32
   mut log_posterior : Array[Double]
-  mut counts : Array[Int]
+  mut counts : Array[Int32]
   mut sums : Array[Double]
 }
 pub fn Detector::new(Config) -> Self
@@ -340,7 +340,7 @@ pub fn Detector::replay(Self, Array[Double]) -> Result[Array[Update], DetectErro
 pub fn Detector::restore(Self, Snapshot) -> Unit
 pub fn Detector::run_length_posterior(Self) -> Array[Double]
 pub fn Detector::snapshot(Self) -> Snapshot
-pub fn Detector::steps(Self) -> Int
+pub fn Detector::steps(Self) -> Int32
 pub fn Detector::update(Self, Double) -> Result[Update, DetectError]
 
 pub enum DetectorKind {
@@ -352,7 +352,7 @@ pub fn DetectorKind::label(Self) -> String
 
 pub struct EventGate {
   policy : EventPolicy
-  mut last_emitted_step : Int
+  mut last_emitted_step : Int32
 }
 pub fn EventGate::new(EventPolicy) -> Self
 pub fn EventGate::observe(Self, Update) -> ChangeEvent?
@@ -360,21 +360,21 @@ pub fn EventGate::reset(Self) -> Unit
 
 pub struct EventPolicy {
   probability_threshold : Double
-  minimum_run_length : Int
-  cooldown : Int
+  minimum_run_length : Int32
+  cooldown : Int32
 }
-pub fn EventPolicy::new(Double, Int, Int) -> Result[Self, DetectError]
+pub fn EventPolicy::new(Double, Int32, Int32) -> Result[Self, DetectError]
 
 pub struct EwmaConfig {
   alpha : Double
   z_threshold : Double
-  warmup : Int
+  warmup : Int32
 }
-pub fn EwmaConfig::new(Double, Double, Int) -> Result[Self, DetectError]
+pub fn EwmaConfig::new(Double, Double, Int32) -> Result[Self, DetectError]
 
 pub struct EwmaDetector {
   config : EwmaConfig
-  mut step : Int
+  mut step : Int32
   mut mean : Double
   mut variance : Double
   mut initialized : Bool
@@ -384,7 +384,7 @@ pub fn EwmaDetector::replay(Self, Array[Double]) -> Result[Array[EwmaUpdate], De
 pub fn EwmaDetector::update(Self, Double) -> Result[EwmaUpdate, DetectError]
 
 pub struct EwmaUpdate {
-  step : Int
+  step : Int32
   value : Double
   mean : Double
   variance : Double
@@ -395,13 +395,13 @@ pub struct EwmaUpdate {
 pub struct ExperimentPlan {
   name : String
   hazard : Double
-  max_run_length : Int
+  max_run_length : Int32
   threshold : Double
-  tolerance : Int
-  seed : Int
+  tolerance : Int32
+  seed : Int32
 }
 pub fn ExperimentPlan::describe(Self) -> String
-pub fn ExperimentPlan::new(String, Double, Int, Double, Int, Int) -> Result[Self, DetectError]
+pub fn ExperimentPlan::new(String, Double, Int32, Double, Int32, Int32) -> Result[Self, DetectError]
 
 pub struct GaussianModel {
   prior_mean : Double
@@ -426,8 +426,8 @@ pub struct NumericExperiment {
   trace : TraceSummary
 }
 pub fn NumericExperiment::f1(Self) -> Double
-pub fn NumericExperiment::false_positives(Self) -> Int
-pub fn NumericExperiment::true_positives(Self) -> Int
+pub fn NumericExperiment::false_positives(Self) -> Int32
+pub fn NumericExperiment::true_positives(Self) -> Int32
 
 pub struct NumericScenario {
   name : String
@@ -441,31 +441,31 @@ pub fn NumericScenario::two_shifts() -> Self
 pub struct NumericSeries {
   values : Array[Double]
 }
-pub fn NumericSeries::at(Self, Int) -> Double?
+pub fn NumericSeries::at(Self, Int32) -> Double?
 pub fn NumericSeries::centered(Self) -> Result[Array[Double], DetectError]
 pub fn NumericSeries::cumulative_sum(Self) -> Array[Double]
 pub fn NumericSeries::difference(Self) -> Array[Double]
 pub fn NumericSeries::first(Self) -> Double
 pub fn NumericSeries::last(Self) -> Double
-pub fn NumericSeries::length(Self) -> Int
-pub fn NumericSeries::moving_means(Self, Int) -> Result[Array[Double], DetectError]
-pub fn NumericSeries::moving_ranges(Self, Int) -> Result[Array[Double], DetectError]
+pub fn NumericSeries::length(Self) -> Int32
+pub fn NumericSeries::moving_means(Self, Int32) -> Result[Array[Double], DetectError]
+pub fn NumericSeries::moving_ranges(Self, Int32) -> Result[Array[Double], DetectError]
 pub fn NumericSeries::new(Array[Double]) -> Result[Self, DetectError]
-pub fn NumericSeries::rank_indices(Self) -> Array[Int]
-pub fn NumericSeries::split(Self, Int) -> Result[Array[Self], DetectError]
+pub fn NumericSeries::rank_indices(Self) -> Array[Int32]
+pub fn NumericSeries::split(Self, Int32) -> Result[Array[Self], DetectError]
 pub fn NumericSeries::standardized(Self) -> Result[Array[Double], DetectError]
-pub fn NumericSeries::subseries(Self, Int, Int) -> Result[Self, DetectError]
+pub fn NumericSeries::subseries(Self, Int32, Int32) -> Result[Self, DetectError]
 pub fn NumericSeries::values(Self) -> Array[Double]
 
 pub struct OnlineStats {
-  mut count : Int
+  mut count : Int32
   mut average : Double
   mut sum_of_squares : Double
   mut minimum_value : Double?
   mut maximum_value : Double?
 }
 pub fn OnlineStats::copy(Self) -> Self
-pub fn OnlineStats::count(Self) -> Int
+pub fn OnlineStats::count(Self) -> Int32
 pub fn OnlineStats::maximum(Self) -> Double?
 pub fn OnlineStats::mean(Self) -> Double?
 pub fn OnlineStats::merge(Self, Self) -> Self
@@ -479,9 +479,9 @@ pub fn OnlineStats::sample_variance(Self) -> Double?
 pub fn OnlineStats::z_score(Self, Double) -> Result[Double, DetectError]
 
 pub struct ParkMiller {
-  mut state : Int
+  mut state : Int32
 }
-pub fn ParkMiller::new(Int) -> Result[Self, DetectError]
+pub fn ParkMiller::new(Int32) -> Result[Self, DetectError]
 pub fn ParkMiller::next_unit(Self) -> Double
 
 pub struct PlanResult {
@@ -496,23 +496,23 @@ pub struct PoissonConfig {
   hazard : Double
   hazard_log : Double
   survival_log : Double
-  max_run_length : Int
+  max_run_length : Int32
   model : PoissonModel
 }
-pub fn PoissonConfig::new(Double, Int, PoissonModel) -> Result[Self, DetectError]
+pub fn PoissonConfig::new(Double, Int32, PoissonModel) -> Result[Self, DetectError]
 
 pub struct PoissonDetector {
   config : PoissonConfig
-  mut step : Int
+  mut step : Int32
   mut log_posterior : Array[Double]
-  mut totals : Array[Int]
-  mut observations : Array[Int]
+  mut totals : Array[Int32]
+  mut observations : Array[Int32]
 }
 pub fn PoissonDetector::new(PoissonConfig) -> Self
-pub fn PoissonDetector::replay(Self, Array[Int]) -> Result[Array[CountUpdate], DetectError]
+pub fn PoissonDetector::replay(Self, Array[Int32]) -> Result[Array[CountUpdate], DetectError]
 pub fn PoissonDetector::run_length_posterior(Self) -> Array[Double]
-pub fn PoissonDetector::steps(Self) -> Int
-pub fn PoissonDetector::update(Self, Int) -> Result[CountUpdate, DetectError]
+pub fn PoissonDetector::steps(Self) -> Int32
+pub fn PoissonDetector::update(Self, Int32) -> Result[CountUpdate, DetectError]
 
 pub struct PoissonModel {
   prior_shape : Double
@@ -522,15 +522,15 @@ pub fn PoissonModel::new(Double, Double) -> Result[Self, DetectError]
 
 pub struct ProbabilityHistogram {
   edges : Array[Double]
-  counts : Array[Int]
+  counts : Array[Int32]
 }
-pub fn ProbabilityHistogram::counts(Self) -> Array[Int]
+pub fn ProbabilityHistogram::counts(Self) -> Array[Int32]
 pub fn ProbabilityHistogram::edges(Self) -> Array[Double]
-pub fn ProbabilityHistogram::total(Self) -> Int
+pub fn ProbabilityHistogram::total(Self) -> Int32
 
 pub struct Quality {
-  values : Int
-  non_finite : Int
+  values : Int32
+  non_finite : Int32
   minimum : Double?
   maximum : Double?
   monotonic_increasing : Bool
@@ -539,20 +539,20 @@ pub struct Quality {
 pub struct ReproducibilityRecord {
   project : String
   scenario : String
-  observation_count : Int
-  boundary_count : Int
+  observation_count : Int32
+  boundary_count : Int32
   plan : String
 }
 pub fn ReproducibilityRecord::to_csv(Self) -> String
 
 pub struct RunLengthAudit {
-  observed_steps : Int
-  retained_states : Int
+  observed_steps : Int32
+  retained_states : Int32
   truncation_ratio : Double
 }
 
 pub struct RunningMoments {
-  mut count : Int
+  mut count : Int32
   mut mean_value : Double
   mut m2 : Double
   mut m3 : Double
@@ -564,9 +564,9 @@ pub fn RunningMoments::push(Self, Double) -> Result[Unit, DetectError]
 pub fn RunningMoments::skewness(Self) -> Double?
 
 pub struct Score {
-  true_positives : Int
-  false_positives : Int
-  false_negatives : Int
+  true_positives : Int32
+  false_positives : Int32
+  false_negatives : Int32
   mean_delay : Double
 }
 pub fn Score::f1(Self) -> Double
@@ -574,51 +574,51 @@ pub fn Score::precision(Self) -> Double
 pub fn Score::recall(Self) -> Double
 
 pub struct SegmentSpec {
-  length : Int
+  length : Int32
   level : Double
 }
-pub fn SegmentSpec::new(Int, Double) -> Result[Self, DetectError]
+pub fn SegmentSpec::new(Int32, Double) -> Result[Self, DetectError]
 
 pub struct SeriesAudit {
-  length : Int
-  finite_values : Int
-  non_finite_values : Int
-  repeated_adjacent_values : Int
-  increasing_steps : Int
-  decreasing_steps : Int
-  zero_steps : Int
+  length : Int32
+  finite_values : Int32
+  non_finite_values : Int32
+  repeated_adjacent_values : Int32
+  increasing_steps : Int32
+  decreasing_steps : Int32
+  zero_steps : Int32
   minimum : Double?
   maximum : Double?
 }
 pub fn SeriesAudit::is_constant(Self) -> Bool
 pub fn SeriesAudit::is_usable(Self) -> Bool
 pub fn SeriesAudit::monotonic_direction(Self) -> String
-pub fn SeriesAudit::quality_score(Self) -> Int
+pub fn SeriesAudit::quality_score(Self) -> Int32
 pub fn SeriesAudit::range(Self) -> Double?
 pub fn SeriesAudit::recommendation(Self) -> String
 pub fn SeriesAudit::summary(Self) -> String
 
 pub struct Snapshot {
-  step : Int
+  step : Int32
   log_posterior : Array[Double]
-  counts : Array[Int]
+  counts : Array[Int32]
   sums : Array[Double]
 }
 
 pub struct ThresholdPoint {
   threshold : Double
   score : Score
-  alerts : Int
+  alerts : Int32
 }
 pub fn ThresholdPoint::f1(Self) -> Double
-pub fn ThresholdPoint::false_positive_rate(Self, Int) -> Double
+pub fn ThresholdPoint::false_positive_rate(Self, Int32) -> Double
 pub fn ThresholdPoint::precision(Self) -> Double
 pub fn ThresholdPoint::recall(Self) -> Double
 
 pub struct TimedSeries {
   points : Array[TimedValue]
 }
-pub fn TimedSeries::intervals(Self) -> Array[Int]
+pub fn TimedSeries::intervals(Self) -> Array[Int32]
 pub fn TimedSeries::is_regular(Self) -> Bool
 pub fn TimedSeries::new(Array[TimedValue]) -> Result[Self, DetectError]
 pub fn TimedSeries::numeric(Self) -> NumericSeries
@@ -626,63 +626,63 @@ pub fn TimedSeries::points(Self) -> Array[TimedValue]
 pub fn TimedSeries::values(Self) -> Array[Double]
 
 pub struct TimedValue {
-  time : Int
+  time : Int32
   value : Double
 }
-pub fn TimedValue::new(Int, Double) -> Result[Self, DetectError]
+pub fn TimedValue::new(Int32, Double) -> Result[Self, DetectError]
 
 pub struct TraceDiagnostics {
-  steps : Int
+  steps : Int32
   mean_change_probability : Double
   maximum_change_probability : Double
-  maximum_change_step : Int
-  shortest_map_run_length : Int
-  longest_map_run_length : Int
+  maximum_change_step : Int32
+  shortest_map_run_length : Int32
+  longest_map_run_length : Int32
   mean_posterior_mean : Double
 }
 pub fn TraceDiagnostics::is_spiky(Self, Double) -> Result[Bool, DetectError]
 pub fn TraceDiagnostics::probability_ratio(Self) -> Double
 
 pub struct TraceSummary {
-  points : Int
-  event_count : Int
+  points : Int32
+  event_count : Int32
   mean_change_probability : Double
   maximum_change_probability : Double
-  maximum_step : Int
-  final_run_length : Int
+  maximum_step : Int32
+  final_run_length : Int32
 }
-pub fn TraceSummary::event_count(Self) -> Int
+pub fn TraceSummary::event_count(Self) -> Int32
 pub fn TraceSummary::maximum_change_probability(Self) -> Double
-pub fn TraceSummary::maximum_step(Self) -> Int
-pub fn TraceSummary::points(Self) -> Int
+pub fn TraceSummary::maximum_step(Self) -> Int32
+pub fn TraceSummary::points(Self) -> Int32
 
 pub struct Update {
-  step : Int
+  step : Int32
   observation : Double
   change_probability : Double
-  most_likely_run_length : Int
+  most_likely_run_length : Int32
   posterior_mean : Double
-  retained_run_lengths : Int
+  retained_run_lengths : Int32
 }
 pub fn Update::change_probability(Self) -> Double
-pub fn Update::most_likely_run_length(Self) -> Int
-pub fn Update::step(Self) -> Int
+pub fn Update::most_likely_run_length(Self) -> Int32
+pub fn Update::step(Self) -> Int32
 
 pub struct Window {
-  capacity : Int
+  capacity : Int32
   mut storage : Array[Double]
-  mut start : Int
-  mut length : Int
+  mut start : Int32
+  mut length : Int32
   mut sum : Double
   mut sum_squares : Double
 }
 pub fn Window::clear(Self) -> Unit
 pub fn Window::is_full(Self) -> Bool
-pub fn Window::length(Self) -> Int
+pub fn Window::length(Self) -> Int32
 pub fn Window::maximum(Self) -> Double?
 pub fn Window::mean(Self) -> Double?
 pub fn Window::minimum(Self) -> Double?
-pub fn Window::new(Int) -> Result[Self, DetectError]
+pub fn Window::new(Int32) -> Result[Self, DetectError]
 pub fn Window::push(Self, Double) -> Result[Unit, DetectError]
 pub fn Window::values(Self) -> Array[Double]
 pub fn Window::variance(Self) -> Double?

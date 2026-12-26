@@ -174,7 +174,7 @@ pub fn trimmed_mean(
 ///|
 pub fn rolling_median(
   values : Array[Double],
-  width : Int,
+  width : Int32,
 ) -> Result[Array[Double], DetectError] {
   if width <= 0 || width > values.length() {
     return Err(InvalidRunLengthLimit)

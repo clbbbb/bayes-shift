@@ -1,21 +1,21 @@
 ///|
 /// Aggregate diagnostics over a replay trace without changing detector state.
 pub struct TraceSummary {
-  points : Int
-  event_count : Int
+  points : Int32
+  event_count : Int32
   mean_change_probability : Double
   maximum_change_probability : Double
-  maximum_step : Int
-  final_run_length : Int
+  maximum_step : Int32
+  final_run_length : Int32
 }
 
 ///|
-pub fn TraceSummary::points(self : TraceSummary) -> Int {
+pub fn TraceSummary::points(self : TraceSummary) -> Int32 {
   self.points
 }
 
 ///|
-pub fn TraceSummary::event_count(self : TraceSummary) -> Int {
+pub fn TraceSummary::event_count(self : TraceSummary) -> Int32 {
   self.event_count
 }
 
@@ -25,7 +25,7 @@ pub fn TraceSummary::maximum_change_probability(self : TraceSummary) -> Double {
 }
 
 ///|
-pub fn TraceSummary::maximum_step(self : TraceSummary) -> Int {
+pub fn TraceSummary::maximum_step(self : TraceSummary) -> Int32 {
   self.maximum_step
 }
 

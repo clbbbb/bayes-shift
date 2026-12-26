@@ -1,11 +1,11 @@
 ///|
 pub struct TraceDiagnostics {
-  steps : Int
+  steps : Int32
   mean_change_probability : Double
   maximum_change_probability : Double
-  maximum_change_step : Int
-  shortest_map_run_length : Int
-  longest_map_run_length : Int
+  maximum_change_step : Int32
+  shortest_map_run_length : Int32
+  longest_map_run_length : Int32
   mean_posterior_mean : Double
 }
 
@@ -71,7 +71,7 @@ pub fn TraceDiagnostics::probability_ratio(self : TraceDiagnostics) -> Double {
 ///|
 pub struct ProbabilityHistogram {
   edges : Array[Double]
-  counts : Array[Int]
+  counts : Array[Int32]
 }
 
 ///|
@@ -82,12 +82,14 @@ pub fn ProbabilityHistogram::edges(
 }
 
 ///|
-pub fn ProbabilityHistogram::counts(self : ProbabilityHistogram) -> Array[Int] {
+pub fn ProbabilityHistogram::counts(
+  self : ProbabilityHistogram,
+) -> Array[Int32] {
   self.counts.copy()
 }
 
 ///|
-pub fn ProbabilityHistogram::total(self : ProbabilityHistogram) -> Int {
+pub fn ProbabilityHistogram::total(self : ProbabilityHistogram) -> Int32 {
   let mut total = 0
   for count in self.counts {
     total = total + count
@@ -98,7 +100,7 @@ pub fn ProbabilityHistogram::total(self : ProbabilityHistogram) -> Int {
 ///|
 pub fn probability_histogram(
   updates : Array[Update],
-  bins : Int,
+  bins : Int32,
 ) -> Result[ProbabilityHistogram, DetectError] {
   if updates.length() == 0 || bins <= 0 {
     return Err(InvalidRunLengthLimit)
@@ -124,7 +126,7 @@ pub fn probability_histogram(
 ///|
 pub fn format_probability_histogram(
   histogram : ProbabilityHistogram,
-  width : Int,
+  width : Int32,
 ) -> Result[String, DetectError] {
   if width <= 0 {
     return Err(InvalidRunLengthLimit)
@@ -166,9 +168,9 @@ pub fn format_probability_histogram(
 
 ///|
 pub struct DetectedSegment {
-  start_step : Int
-  end_step : Int
-  size : Int
+  start_step : Int32
+  end_step : Int32
+  size : Int32
   mean_observation : Double
   mean_change_probability : Double
 }
@@ -176,8 +178,8 @@ pub struct DetectedSegment {
 ///|
 fn make_segment(
   updates : Array[Update],
-  start : Int,
-  finish : Int,
+  start : Int32,
+  finish : Int32,
 ) -> DetectedSegment {
   let mut total_observation = 0.0
   let mut total_probability = 0.0
@@ -222,7 +224,7 @@ pub fn detected_segments(
 pub fn segment_boundaries_from_updates(
   updates : Array[Update],
   threshold : Double,
-  cooldown : Int,
+  cooldown : Int32,
 ) -> Result[Array[Boundary], DetectError] {
   if cooldown < 0 {
     return Err(InvalidRunLengthLimit)
@@ -244,16 +246,16 @@ pub fn segment_boundaries_from_updates(
 
 ///|
 pub struct BoundaryDelay {
-  truth_step : Int
-  predicted_step : Int?
-  delay : Int?
+  truth_step : Int32
+  predicted_step : Int32?
+  delay : Int32?
 }
 
 ///|
 pub fn boundary_delays(
   truth : Array[Boundary],
   predicted : Array[Boundary],
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[Array[BoundaryDelay], DetectError] {
   if tolerance < 0 {
     return Err(InvalidRunLengthLimit)
@@ -261,7 +263,7 @@ pub fn boundary_delays(
   let used = Array::make(predicted.length(), false)
   let result = []
   for expected in truth {
-    let mut match_index : Int? = None
+    let mut match_index : Int32? = None
     let mut best_distance = tolerance + 1
     for index in 0..<predicted.length() {
       let difference = predicted[index].step - expected.step
@@ -292,7 +294,7 @@ pub fn boundary_delays(
 }
 
 ///|
-pub fn mean_absolute_delay(delays : Array[BoundaryDelay]) -> Int? {
+pub fn mean_absolute_delay(delays : Array[BoundaryDelay]) -> Int32? {
   let mut count = 0
   let mut total = 0
   for item in delays {

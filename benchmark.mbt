@@ -10,7 +10,7 @@ fn gaussian_benchmark_values() -> Array[Double] {
 }
 
 ///|
-fn poisson_benchmark_values() -> Array[Int] {
+fn poisson_benchmark_values() -> Array[Int32] {
   let values = []
   for index in 0..<512 {
     if index < 256 {

@@ -1,7 +1,7 @@
 ///|
 /// Welford running statistics for a single numeric stream.
 pub struct OnlineStats {
-  mut count : Int
+  mut count : Int32
   mut average : Double
   mut sum_of_squares : Double
   mut minimum_value : Double?
@@ -20,7 +20,7 @@ pub fn OnlineStats::new() -> OnlineStats {
 }
 
 ///|
-pub fn OnlineStats::count(self : OnlineStats) -> Int {
+pub fn OnlineStats::count(self : OnlineStats) -> Int32 {
   self.count
 }
 
@@ -197,7 +197,7 @@ pub fn stats_of(values : Array[Double]) -> Result[OnlineStats, DetectError] {
 
 ///|
 pub struct RunningMoments {
-  mut count : Int
+  mut count : Int32
   mut mean_value : Double
   mut m2 : Double
   mut m3 : Double

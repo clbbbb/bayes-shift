@@ -3,7 +3,7 @@
 pub struct ThresholdPoint {
   threshold : Double
   score : Score
-  alerts : Int
+  alerts : Int32
 }
 
 ///|
@@ -24,7 +24,7 @@ pub fn ThresholdPoint::f1(self : ThresholdPoint) -> Double {
 ///|
 pub fn ThresholdPoint::false_positive_rate(
   self : ThresholdPoint,
-  known_negatives : Int,
+  known_negatives : Int32,
 ) -> Double {
   if known_negatives <= 0 {
     0.0
@@ -37,7 +37,7 @@ pub fn ThresholdPoint::false_positive_rate(
 pub fn threshold_grid(
   start : Double,
   finish : Double,
-  count : Int,
+  count : Int32,
 ) -> Result[Array[Double], DetectError] {
   if !finite(start) ||
     !finite(finish) ||
@@ -64,7 +64,7 @@ pub fn threshold_points(
   updates : Array[Update],
   truth : Array[Boundary],
   thresholds : Array[Double],
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[Array[ThresholdPoint], DetectError] {
   if thresholds.length() == 0 {
     return Err(InvalidRunLengthLimit)
@@ -174,7 +174,7 @@ pub fn precision_recall_curve(
 ///|
 pub fn roc_curve(
   points : Array[ThresholdPoint],
-  negatives : Int,
+  negatives : Int32,
 ) -> Result[Array[CurvePoint], DetectError] {
   if negatives <= 0 {
     return Err(InvalidRunLengthLimit)
@@ -251,9 +251,9 @@ pub fn evaluate_hazards(
   scenario : NumericScenario,
   model : GaussianModel,
   hazards : Array[Double],
-  max_run_length : Int,
+  max_run_length : Int32,
   thresholds : Array[Double],
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[Array[HazardPoint], DetectError] {
   if hazards.length() == 0 || thresholds.length() == 0 {
     return Err(InvalidRunLengthLimit)
@@ -309,7 +309,7 @@ pub fn evaluate_hazards(
 pub fn posterior_quantile(
   probabilities : Array[Double],
   quantile : Double,
-) -> Result[Int, DetectError] {
+) -> Result[Int32, DetectError] {
   if probabilities.length() == 0 ||
     !finite(quantile) ||
     quantile < 0.0 ||

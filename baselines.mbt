@@ -3,14 +3,14 @@
 pub struct EwmaConfig {
   alpha : Double
   z_threshold : Double
-  warmup : Int
+  warmup : Int32
 }
 
 ///|
 pub fn EwmaConfig::new(
   alpha : Double,
   z_threshold : Double,
-  warmup : Int,
+  warmup : Int32,
 ) -> Result[EwmaConfig, DetectError] {
   if !finite(alpha) || alpha <= 0.0 || alpha >= 1.0 {
     return Err(InvalidHazard)
@@ -23,7 +23,7 @@ pub fn EwmaConfig::new(
 
 ///|
 pub struct EwmaUpdate {
-  step : Int
+  step : Int32
   value : Double
   mean : Double
   variance : Double
@@ -34,7 +34,7 @@ pub struct EwmaUpdate {
 ///|
 pub struct EwmaDetector {
   config : EwmaConfig
-  mut step : Int
+  mut step : Int32
   mut mean : Double
   mut variance : Double
   mut initialized : Bool
@@ -134,12 +134,12 @@ pub struct CusumDetector {
   config : CusumConfig
   mut positive : Double
   mut negative : Double
-  mut step : Int
+  mut step : Int32
 }
 
 ///|
 pub struct CusumUpdate {
-  step : Int
+  step : Int32
   positive : Double
   negative : Double
   drift : Bool

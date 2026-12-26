@@ -7,7 +7,7 @@ fn finite(value : Double) -> Bool {
 let negative_infinity : Double = -1.0 / 0.0
 
 ///|
-fn normalize_log_weights(weights : Array[Double]) -> Int {
+fn normalize_log_weights(weights : Array[Double]) -> Int32 {
   let mut maximum = negative_infinity
   let mut maximum_index = 0
   for index in 0..<weights.length() {

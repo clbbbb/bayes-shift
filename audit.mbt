@@ -1,13 +1,13 @@
 ///|
 /// Input audit for a numeric stream before it is handed to a detector.
 pub struct SeriesAudit {
-  length : Int
-  finite_values : Int
-  non_finite_values : Int
-  repeated_adjacent_values : Int
-  increasing_steps : Int
-  decreasing_steps : Int
-  zero_steps : Int
+  length : Int32
+  finite_values : Int32
+  non_finite_values : Int32
+  repeated_adjacent_values : Int32
+  increasing_steps : Int32
+  decreasing_steps : Int32
+  zero_steps : Int32
   minimum : Double?
   maximum : Double?
 }
@@ -135,15 +135,15 @@ pub fn audit_difference(
 
 ///|
 pub struct RunLengthAudit {
-  observed_steps : Int
-  retained_states : Int
+  observed_steps : Int32
+  retained_states : Int32
   truncation_ratio : Double
 }
 
 ///|
 pub fn audit_run_length_capacity(
   updates : Array[Update],
-  max_run_length : Int,
+  max_run_length : Int32,
 ) -> Result[RunLengthAudit, DetectError] {
   if updates.length() == 0 || max_run_length < 2 {
     return Err(InvalidRunLengthLimit)
@@ -161,7 +161,7 @@ pub fn audit_run_length_capacity(
 }
 
 ///|
-pub fn SeriesAudit::quality_score(self : SeriesAudit) -> Int {
+pub fn SeriesAudit::quality_score(self : SeriesAudit) -> Int32 {
   if self.length == 0 {
     return 0
   }

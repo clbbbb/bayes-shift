@@ -1,9 +1,9 @@
 ///|
 pub struct Detector {
   config : Config
-  mut step : Int
+  mut step : Int32
   mut log_posterior : Array[Double]
-  mut counts : Array[Int]
+  mut counts : Array[Int32]
   mut sums : Array[Double]
 }
 
@@ -13,7 +13,7 @@ pub fn Detector::new(config : Config) -> Detector {
 }
 
 ///|
-pub fn Detector::steps(self : Detector) -> Int {
+pub fn Detector::steps(self : Detector) -> Int32 {
   self.step
 }
 
@@ -43,7 +43,7 @@ pub fn Detector::restore(self : Detector, snapshot : Snapshot) -> Unit {
 ///|
 fn Detector::predictive(
   self : Detector,
-  count : Int,
+  count : Int32,
   sum : Double,
   value : Double,
 ) -> Double {

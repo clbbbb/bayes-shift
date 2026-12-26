@@ -121,7 +121,7 @@ pub fn format_score(score : Score) -> String {
 /// Bounded ASCII bar for console output; NaN is not rendered silently.
 pub fn probability_bar(
   probability : Double,
-  width : Int,
+  width : Int32,
 ) -> Result[String, DetectError] {
   if !finite(probability) || probability < 0.0 || probability > 1.0 || width < 1 {
     return Err(InvalidVariance)
@@ -142,7 +142,7 @@ pub fn probability_bar(
 /// Render a small posterior chart in run-length order for debugging and demos.
 pub fn posterior_chart(
   probabilities : Array[Double],
-  width : Int,
+  width : Int32,
 ) -> Result[String, DetectError] {
   if probabilities.length() == 0 || width < 1 {
     return Err(InvalidRunLengthLimit)

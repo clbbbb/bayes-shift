@@ -5,7 +5,7 @@ pub struct BaselineExperiment {
   scenario : String
   threshold : Double
   score : Score
-  alerts : Int
+  alerts : Int32
 }
 
 ///|
@@ -49,7 +49,7 @@ pub fn cusum_boundaries(updates : Array[CusumUpdate]) -> Array[Boundary] {
 pub fn evaluate_ewma(
   scenario : NumericScenario,
   config : EwmaConfig,
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[BaselineExperiment, DetectError] {
   let detector = EwmaDetector::new(config)
   let updates = match detector.replay(scenario.values) {
@@ -75,7 +75,7 @@ pub fn evaluate_ewma(
 pub fn evaluate_cusum(
   scenario : NumericScenario,
   config : CusumConfig,
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[BaselineExperiment, DetectError] {
   let detector = CusumDetector::new(config)
   let updates = []
@@ -106,8 +106,8 @@ pub fn sweep_ewma(
   scenario : NumericScenario,
   alphas : Array[Double],
   z_thresholds : Array[Double],
-  warmup : Int,
-  tolerance : Int,
+  warmup : Int32,
+  tolerance : Int32,
 ) -> Result[Array[BaselineExperiment], DetectError] {
   if alphas.length() == 0 || z_thresholds.length() == 0 {
     return Err(InvalidRunLengthLimit)
@@ -146,7 +146,7 @@ pub fn sweep_cusum(
   reference_mean : Double,
   slacks : Array[Double],
   thresholds : Array[Double],
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[Array[BaselineExperiment], DetectError] {
   if slacks.length() == 0 || thresholds.length() == 0 {
     return Err(InvalidRunLengthLimit)
@@ -199,7 +199,7 @@ pub fn DetectorKind::label(self : DetectorKind) -> String {
 pub struct ComparisonRow {
   detector : DetectorKind
   score : Score
-  alert_count : Int
+  alert_count : Int32
 }
 
 ///|
@@ -229,7 +229,7 @@ pub fn rank_comparisons(rows : Array[ComparisonRow]) -> Array[ComparisonRow] {
 pub fn compare_default_detectors(
   scenario : NumericScenario,
   model : GaussianModel,
-  tolerance : Int,
+  tolerance : Int32,
 ) -> Result[Array[ComparisonRow], DetectError] {
   let bocpd = match
     evaluate_numeric(scenario, model, 0.05, 64, 0.8, tolerance) {

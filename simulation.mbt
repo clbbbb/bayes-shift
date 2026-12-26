@@ -1,13 +1,13 @@
 ///|
 /// Description of a constant segment for generated numeric traces.
 pub struct SegmentSpec {
-  length : Int
+  length : Int32
   level : Double
 }
 
 ///|
 pub fn SegmentSpec::new(
-  length : Int,
+  length : Int32,
   level : Double,
 ) -> Result[SegmentSpec, DetectError] {
   if length <= 0 {
@@ -34,10 +34,10 @@ pub fn segment_boundaries(specs : Array[SegmentSpec]) -> Array[Boundary] {
 
 ///|
 pub fn uniform_noise(
-  length : Int,
+  length : Int32,
   lower : Double,
   upper : Double,
-  seed : Int,
+  seed : Int32,
 ) -> Result[Array[Double], DetectError] {
   if length <= 0 || !finite(lower) || !finite(upper) || lower >= upper {
     return Err(InvalidVariance)
@@ -53,10 +53,10 @@ pub fn uniform_noise(
 ///|
 /// Box-Muller normal samples, deterministic for a fixed seed.
 pub fn normal_noise(
-  length : Int,
+  length : Int32,
   center : Double,
   scale : Double,
-  seed : Int,
+  seed : Int32,
 ) -> Result[Array[Double], DetectError] {
   if length <= 0 || !finite(center) || !finite(scale) || scale < 0.0 {
     return Err(InvalidVariance)
@@ -82,7 +82,7 @@ pub fn normal_noise(
 pub fn gaussian_segments(
   specs : Array[SegmentSpec],
   scale : Double,
-  seed : Int,
+  seed : Int32,
 ) -> Result[NumericSeries, DetectError] {
   if specs.length() == 0 || scale < 0.0 || !finite(scale) {
     return Err(InvalidVariance)
@@ -105,7 +105,7 @@ pub fn gaussian_segments(
 
 ///|
 pub fn linear_ramp(
-  length : Int,
+  length : Int32,
   start : Double,
   finish : Double,
 ) -> Result[NumericSeries, DetectError] {
@@ -123,7 +123,7 @@ pub fn linear_ramp(
 
 ///|
 pub fn sinusoid(
-  length : Int,
+  length : Int32,
   center : Double,
   amplitude : Double,
   period : Double,
@@ -166,7 +166,7 @@ pub fn add_series(
 pub fn add_normal_noise(
   series : NumericSeries,
   scale : Double,
-  seed : Int,
+  seed : Int32,
 ) -> Result[NumericSeries, DetectError] {
   let noise = match normal_noise(series.length(), 0.0, scale, seed) {
     Ok(result) => result
@@ -178,7 +178,7 @@ pub fn add_normal_noise(
 ///|
 pub fn inject_spikes(
   series : NumericSeries,
-  positions : Array[Int],
+  positions : Array[Int32],
   amount : Double,
 ) -> Result[NumericSeries, DetectError] {
   if !finite(amount) {
@@ -220,7 +220,7 @@ pub fn clip_series(
 pub fn poisson_sample(
   rate : Double,
   rng : ParkMiller,
-) -> Result[Int, DetectError] {
+) -> Result[Int32, DetectError] {
   if !finite(rate) || rate < 0.0 || rate > 100.0 {
     return Err(InvalidVariance)
   }
@@ -236,10 +236,10 @@ pub fn poisson_sample(
 
 ///|
 pub fn poisson_segments(
-  lengths : Array[Int],
+  lengths : Array[Int32],
   rates : Array[Double],
-  seed : Int,
-) -> Result[Array[Int], DetectError] {
+  seed : Int32,
+) -> Result[Array[Int32], DetectError] {
   if lengths.length() == 0 || lengths.length() != rates.length() {
     return Err(InvalidRunLengthLimit)
   }
@@ -262,9 +262,9 @@ pub fn poisson_segments(
 
 ///|
 pub fn contamination_mask(
-  length : Int,
+  length : Int32,
   probability : Double,
-  seed : Int,
+  seed : Int32,
 ) -> Result[Array[Bool], DetectError] {
   if length <= 0 ||
     !finite(probability) ||

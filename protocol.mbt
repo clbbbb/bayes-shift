@@ -3,20 +3,20 @@
 pub struct ExperimentPlan {
   name : String
   hazard : Double
-  max_run_length : Int
+  max_run_length : Int32
   threshold : Double
-  tolerance : Int
-  seed : Int
+  tolerance : Int32
+  seed : Int32
 }
 
 ///|
 pub fn ExperimentPlan::new(
   name : String,
   hazard : Double,
-  max_run_length : Int,
+  max_run_length : Int32,
   threshold : Double,
-  tolerance : Int,
-  seed : Int,
+  tolerance : Int32,
+  seed : Int32,
 ) -> Result[ExperimentPlan, DetectError] {
   if name.length() == 0 {
     return Err(InvalidRunLengthLimit)
@@ -167,8 +167,8 @@ pub fn execute_default_plans(
 pub struct ReproducibilityRecord {
   project : String
   scenario : String
-  observation_count : Int
-  boundary_count : Int
+  observation_count : Int32
+  boundary_count : Int32
   plan : String
 }
 
@@ -229,10 +229,10 @@ pub fn validate_scenario(
 ///|
 pub fn plan_grid(
   hazards : Array[Double],
-  run_lengths : Array[Int],
+  run_lengths : Array[Int32],
   thresholds : Array[Double],
-  tolerance : Int,
-  seed : Int,
+  tolerance : Int32,
+  seed : Int32,
 ) -> Result[Array[ExperimentPlan], DetectError] {
   if hazards.length() == 0 ||
     run_lengths.length() == 0 ||
