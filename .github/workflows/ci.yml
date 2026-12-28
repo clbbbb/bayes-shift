@@ -6,13 +6,18 @@ on:
 
 jobs:
   verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: ['1.0.0-rc3+59b6157b9', '1.0.0-rc1+3c0520448']
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - name: Install MoonBit
         run: |
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- '1.0.0-rc1+3c0520448'
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- '${{ matrix.compiler }}'
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moonc -v 2>&1 | grep -F '${{ matrix.compiler }}'
       - run: moon fmt --check
       - run: moon info
       - run: git diff --exit-code

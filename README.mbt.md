@@ -9,7 +9,7 @@ BayesShift 是一个 MoonBit 的在线变点检测库。它在每次收到新观
 
 ## 安装与验证
 
-项目要求 MoonBit 0.10.14 或更高版本。
+推荐 MoonBit 1.0.0-rc3。CI 同时验证 rc3 和 rc1。在已有项目中运行 `moon add clbbbb/bayes-shift` 安装。以下命令在本仓库根目录执行。
 
 ~~~sh
 moon fmt
