@@ -144,6 +144,9 @@ pub fn PoissonDetector::update(
   if value < 0 {
     return Err(InvalidRunLengthLimit)
   }
+  if self.step == 2147483647 {
+    return Err(InvalidRunLengthLimit)
+  }
   let old_size = self.log_posterior.length()
   let new_size = if old_size < self.config.max_run_length {
     old_size + 1
@@ -173,6 +176,9 @@ pub fn PoissonDetector::update(
       next_log[grown] = self.log_posterior[run] +
         self.config.survival_log +
         predictive
+      if self.totals[run] > 2147483647 - value {
+        return Err(InvalidRunLengthLimit)
+      }
       next_totals[grown] = self.totals[run] + value
       next_observations[grown] = self.observations[run] + 1
     }
@@ -184,6 +190,9 @@ pub fn PoissonDetector::update(
   let model = self.config.model
   let rate = (model.prior_shape + next_totals[best].to_double()) /
     (model.prior_rate + next_observations[best].to_double())
+  if !finite(rate) || next_log.any(x => !finite(x)) {
+    return Err(NonFiniteObservation)
+  }
   self.step = self.step + 1
   self.log_posterior = next_log
   self.totals = next_totals

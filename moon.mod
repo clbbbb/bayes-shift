@@ -21,6 +21,6 @@ license = "Apache-2.0"
 
 keywords = [ "bayesian", "changepoint", "streaming", "timeseries" ]
 
-preferred_target = "wasm"
+preferred_target = "js"
 
 description = "Bayesian online change point detection for streaming numeric data"

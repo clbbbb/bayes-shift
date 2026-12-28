@@ -7,6 +7,22 @@ BayesShift 是一个 MoonBit 的在线变点检测库。它在每次收到新观
 - 高斯未知均值模型：用于延迟、温度、传感器读数、评分等连续数值；
 - Gamma-Poisson 模型：用于请求量、错误数、事件数等非负整数计数。
 
+## 仓库新版功能
+
+命令行默认使用 JS，请安装 Node.js。库保留四后端支持。以下新增接口基于 GitHub 源码，Mooncakes 0.1.0 不含这些更新。
+
+~~~sh
+printf '0.2\n-0.3\n2.1\n' | moon run cmd/stream
+printf '0\n1\n12\n' | moon run cmd/stream -- count
+moon run cmd/evaluate
+moon build --target js
+python3 tools/check_stream.py
+~~~
+
+每行输入一个数。默认模式接收标准化连续观测，count 模式接收非负 Int32。输出 CSV 的三列依次为步数、变点概率和最大后验运行长度。非法输入会报行号并停止。两种模型均使用固定 hazard 0.04 和长度上限 128。
+
+计数模型可用 `let saved = detector.checkpoint()` 获取带版本和模型参数的 JSON 字符串。将它写入可信存储，重启时调用 `resume_counts(saved)`，成功得到 Some(detector)，损坏或不匹配的结构返回 None。恢复时从下一条未处理的观测继续，输入偏移由调用方保存。累计计数若超出 Int32 范围，更新返回错误并保留先前状态。
+
 ## 安装与验证
 
 推荐 MoonBit 1.0.0-rc3。CI 同时验证 rc3 和 rc1。在已有项目中运行 `moon add clbbbb/bayes-shift` 安装。以下命令在本仓库根目录执行。
@@ -21,7 +37,7 @@ moon run cmd/evaluate
 ~~~
 
 cmd 会运行一段均值突变的可执行示例，并打印每一步的变点概率和最大后验运行长度。
-cmd/evaluate 运行固定的标注场景，输出默认、保守和敏感策略的 CSV 评估结果。
+cmd/evaluate 使用同一均值突变序列，交叉评估三个 hazard 和三个阈值。CSV 中 grid 为九组精确率、召回率和 F1，best 为 F1 最高的首组。结果用于比较参数，不能代替独立验证集。
 持续集成还会在 Linux 上运行 Wasm、WasmGC、JavaScript 和 Native 全目标测试。
 
 ## 性能基准

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "clbbbb/bayes-shift"
 
 // Values
@@ -149,6 +149,8 @@ pub fn rank_comparisons(Array[ComparisonRow]) -> Array[ComparisonRow]
 pub fn reproducibility_csv_header() -> String
 
 pub fn reproducibility_record(NumericScenario, ExperimentPlan) -> ReproducibilityRecord
+
+pub fn resume_counts(String) -> PoissonDetector?
 
 pub fn robust_scale(Array[Double]) -> Result[Double, DetectError]
 
@@ -508,6 +510,7 @@ pub struct PoissonDetector {
   mut totals : Array[Int32]
   mut observations : Array[Int32]
 }
+pub fn PoissonDetector::checkpoint(Self) -> String
 pub fn PoissonDetector::new(PoissonConfig) -> Self
 pub fn PoissonDetector::replay(Self, Array[Int32]) -> Result[Array[CountUpdate], DetectError]
 pub fn PoissonDetector::run_length_posterior(Self) -> Array[Double]
