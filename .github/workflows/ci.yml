@@ -20,7 +20,7 @@ jobs:
       - run: moonc -v 2>&1 | grep -F '${{ matrix.compiler }}'
       - run: moon fmt --check
       - run: moon info
-      - run: git diff --exit-code
+      - run: git diff --exit-code -I'^// Generated (file|using `moon info`), DON'"'"'T EDIT IT$'
       - run: moon check --deny-warn
       - run: moon build --target wasm --deny-warn
       - run: moon test --target all --deny-warn
