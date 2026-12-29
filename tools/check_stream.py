@@ -6,7 +6,8 @@ import subprocess
 root = Path("_build/js/debug/build/cmd")
 stream = ["node", root / "stream/stream.js"]
 for args, data in [([], "0.2\n-2.5\n3"), (["count"], "1\r\n0\r\n10\r\n")]:
-    output = subprocess.check_output(stream + args, text=True, input=data)
+    # Binary stdin keeps CRLF intact even on Windows (no CRCRLF translation).
+    output = subprocess.check_output(stream + args, input=data.encode("ascii")).decode("utf8")
     rows = list(csv.DictReader(output.splitlines()))
     assert [int(r["step"]) for r in rows] == [1, 2, 3]
     for r in rows:
